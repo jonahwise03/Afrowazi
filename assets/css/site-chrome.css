@@ -1,0 +1,144 @@
+/* Shared site navigation. Loaded with partials/navbar.html */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  background: #168ec0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-family: "Lato", system-ui, sans-serif;
+}
+
+.site-nav__bar {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__brand img {
+  height: 2.5rem;
+  width: auto;
+}
+
+.site-nav__brand span {
+  font-size: 1.125rem;
+}
+
+.site-nav__links {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-nav__link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.site-nav__link:hover,
+.site-nav__cta:hover {
+  color: #e5e7eb;
+}
+
+.site-nav__link.is-active {
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 #fff;
+}
+
+.site-nav__cta {
+  display: inline-block;
+  background: #fff;
+  color: #168ec0;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+}
+
+.site-nav__cta:hover {
+  background: #f3f4f6;
+  color: #168ec0;
+}
+
+.site-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.site-nav__toggle svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.site-nav__mobile {
+  display: none;
+  padding: 0 1rem 1rem;
+}
+
+.site-nav__mobile.is-open {
+  display: block;
+}
+
+.site-nav__mobile .site-nav__link {
+  display: block;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-nav__mobile .site-nav__cta {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .site-nav__links {
+    display: flex;
+  }
+
+  .site-nav__toggle,
+  .site-nav__mobile {
+    display: none !important;
+  }
+
+  .site-nav__brand span {
+    display: inline;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-nav__brand span {
+    display: none;
+  }
+}
+
+/* Full-bleed gallery pages keep the slider under a floating bar */
+main > .site-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
