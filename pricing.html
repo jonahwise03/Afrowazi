@@ -298,23 +298,6 @@
       border-color: var(--gold-dark);
     }
 
-    /* ── NOTE BAR ── */
-    .note-bar {
-      background: rgba(201,162,77,0.08);
-      border: 0.5px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin: 0 auto;
-      max-width: 1000px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.65;
-    }
-    .note-bar i { color: var(--gold); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-
     /* ── STREAMING WIDE CARDS ── */
     .stream-grid {
       display: grid;
@@ -581,10 +564,6 @@
         <button class="card-cta" onclick="openModal('Individual — Premium Package')">Book Now</button>
       </div>
     </div>
-    <div class="note-bar">
-      <i class="ti ti-info-circle"></i>
-      All individual sessions include a complimentary style consultation. Studio and outdoor locations available.
-    </div>
   </div>
 
   <!-- ══ GRADUATION ══ -->
@@ -640,10 +619,6 @@
         </ul>
         <button class="card-cta" onclick="openModal('Graduation — Premium')">Book Now</button>
       </div>
-    </div>
-    <div class="note-bar">
-      <i class="ti ti-info-circle"></i>
-      Group graduation packages available for schools and universities. Bulk bookings of 5+ students receive a 10% discount. Enquire for ceremony day coverage rates.
     </div>
   </div>
 
@@ -706,10 +681,6 @@
         <button class="card-cta" onclick="openModal('Wedding Photography — Premium')">Book Now</button>
       </div>
     </div>
-    <div class="note-bar">
-      <i class="ti ti-info-circle"></i>
-      All wedding packages include a complimentary pre-wedding consultation. A 75% deposit is required to secure your date. Customisation available — contact us to build your perfect package.
-    </div>
   </div>
 
   <!-- ══ CORPORATE ══ -->
@@ -767,10 +738,6 @@
         <button class="card-cta" onclick="openModal('Corporate — Premium')">Book Now</button>
       </div>
     </div>
-    <div class="note-bar">
-      <i class="ti ti-info-circle"></i>
-      Invoice & PO billing accepted. NDAs signed on request. NGO and church discounts available — enquire for details.
-    </div>
   </div>
 
   <!-- ══ STREAMING & VIDEO ══ -->
@@ -818,10 +785,6 @@
       <button class="card-cta mt-4" onclick="openModal('Photo + Video Combo Package')">Enquire Now</button>
     </div>
 
-    <div class="note-bar" style="max-width:1000px; margin:0 auto;">
-      <i class="ti ti-info-circle"></i>
-      All videos delivered in HD. Music licensing handled for you. Travel within Lusaka included.
-    </div>
   </div>
 
   <!-- FOOTER CTA -->
@@ -844,7 +807,7 @@
       <input type="text" name="full_name" placeholder="Full Name" required>
       <input type="tel" name="phone" placeholder="Phone Number" required>
       <input type="email" name="email" placeholder="Email Address" required>
-      <input type="date" name="date" required>
+      <input type="text" name="date" id="bookingDate" placeholder="Preferred date (Saturdays are fully booked)" autocomplete="off" required>
 
       <select name="type">
         <option value="individual">Individual</option>
@@ -870,7 +833,7 @@
 
       <div class="modal-policy">
         <strong style="color:var(--gold);">Booking & Payment Policy</strong><br>
-        A 75% deposit is required to confirm your booking. The remaining 25% is due upon delivery of final images. Bookings are only secured once the deposit is received.
+        A 75% non-refundable deposit is required to confirm your booking. The remaining 25% is due upon delivery of final images. Bookings are only secured once the deposit is received.
       </div>
 
       <button class="modal-submit" type="submit">Submit Booking</button>
@@ -887,7 +850,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
 <!-- <script src="assets/js/main.js"></script> -->
-<script src="assets/js/in.js"></script>
+<!-- <script src="assets/js/in.js"></script> -->
 
 <script>
   /* Mobile nav toggle */
@@ -940,5 +903,31 @@
 <script defer src="/_vercel/speed-insights/script.js"></script>
 
 <script src="assets/js/layout.js"></script>
+<!-- Booking calendar: all Saturdays are unavailable -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+<style>
+  .flatpickr-calendar { z-index: 100000 !important; }
+  .flatpickr-day.flatpickr-disabled { text-decoration: line-through; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script>
+  const isSaturday = date => date.getDay() === 6;
+  const bookingPicker = flatpickr('#bookingDate', {
+    dateFormat: 'Y-m-d',
+    minDate: 'today',
+    disable: [isSaturday],
+    disableMobile: true,   // use this calendar on phones too
+    allowInput: true       // keeps the "required" check working
+  });
+
+  // Catch a Saturday or an invalid date typed by hand
+  document.getElementById('bookingDate').addEventListener('change', function () {
+    const date = bookingPicker.parseDate(this.value, 'Y-m-d');
+    if (this.value && (!date || isSaturday(date))) {
+      bookingPicker.clear();
+      this.placeholder = 'Unavailable. Please pick another date';
+    }
+  });
+</script>
 </body>
 </html>
